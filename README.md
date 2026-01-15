@@ -12,6 +12,7 @@ A microservices-based e-commerce system demonstrating event-driven architecture 
 - [Event Flow](#event-flow)
 - [Assumptions](#assumptions)
 - [Future Enhancements](#future-enhancements)
+- [AI Assistant](#ai-assistant)
 
 ## Project Overview
 
@@ -436,5 +437,27 @@ EcommerceSolution/
 ├── EcommerceSolution.sln         # Visual Studio solution
 └── README.md                     # This file
 ```
+
+## AI Assistant
+Following are some of the prompts used for coding help (coding assistant) from AI models using GitHub Copilot:
+
+```
+Create a .NET 8 Web API named UserService:
+Use EF Core with an In-Memory database to manage a User entity (Id, Name, Email, TotalOrders).
+Implement a POST /users endpoint that saves a user and publishes a UserCreatedEvent to a Kafka topic named 'user-created'.
+Use the Confluent.Kafka NuGet package.
+Create a BackgroundService (IHostedService) that consumes 'order-created' events from Kafka and logs them to the console.
+Use Dependency Injection for the Kafka Producer configuration.
+```
+```
+Write an integration test for the UserService POST /users endpoint using WebApplicationFactory. The test should:
+Send a POST request with a valid JSON body.
+Assert that the response is 201 Created.
+Verify that the User was actually saved to the In-Memory database.
+Use a Mock for the IKafkaProducer so we don't need a real Kafka broker running during unit tests.
+```
+
+#### Note:
+While AI assistance was used for code generation, all code was reviewed, tested, and refined manually to ensure quality and correctness.
 
 **Built with ❤️ using .NET 8, Kafka, and Docker**
